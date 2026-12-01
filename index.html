@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5fa" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="%BASE_URL%icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/icon-180.png" />
+    <meta
+      name="description"
+      content="在可旋轉的 3D 化學教室中探索 118 種元素，操作儀器並查看原子模型。"
+    />
+    <title>元素教室｜化學週期表</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#classroom" data-nav="classroom"
+          ><span class="brand-mark" data-icon="atom"></span
+          ><span>元素教室<small>ELEMENT LAB</small></span></a
+        >
+        <nav class="navigation" aria-label="主要導覽">
+          <a href="#classroom" data-nav="classroom" aria-current="location"
+            ><span data-icon="box"></span>3D 教室</a
+          >
+          <a href="#periodic" data-nav="periodic"><span data-icon="grid"></span>元素週期表</a>
+        </nav>
+        <div class="utilities">
+          <button id="audio-toggle" class="utility" type="button" aria-pressed="false">
+            <span data-icon="muted"></span><span class="utility-label">音效關閉</span>
+          </button>
+          <button
+            id="help-button"
+            class="utility icon-only"
+            type="button"
+            title="操作說明"
+            aria-label="操作說明"
+          >
+            <span data-icon="help"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="workspace">
+      <header class="intro">
+        <div>
+          <p class="eyebrow"><span></span>INTERACTIVE CHEMISTRY LAB</p>
+          <h1>化學週期表<span>.</span></h1>
+          <p class="intro-copy">走進 3D 教室，動手探索構成世界的 118 種元素。</p>
+        </div>
+        <div id="pwa-tools" class="pwa-tools" hidden>
+          <p id="pwa-status" role="status"></p>
+          <button id="pwa-install" class="utility pwa-install" type="button">
+            <span data-icon="download"></span>安裝教室
+          </button>
+        </div>
+      </header>
+      <div class="workspace-grid">
+        <div class="scene-column">
+          <section class="classroom panel" id="classroom" aria-labelledby="classroom-title">
+            <header class="panel-header">
+              <div class="section-title">
+                <span class="section-icon" data-icon="box"></span>
+                <h2 id="classroom-title">3D 互動教室</h2>
+              </div>
+              <span class="live"><i></i><span id="scene-state">載入場景</span></span>
+            </header>
+            <div class="stage" id="stage">
+              <div
+                id="viewport"
+                class="viewport"
+                aria-label="3D 化學教室"
+                tabindex="0"
+                aria-describedby="gesture-hint"
+              ></div>
+              <div class="stage-label">
+                <span class="view-dot"></span><span id="view-label">教室全景</span>
+              </div>
+              <div class="hotspots" id="hotspots" aria-label="場景互動點">
+                <button
+                  type="button"
+                  data-action="teacher"
+                  class="hotspot"
+                  aria-label="老師導覽"
+                  hidden
+                >
+                  <b>1</b><span>老師導覽</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="board"
+                  class="hotspot"
+                  aria-label="元素展示牆"
+                  hidden
+                >
+                  <b>2</b><span>週期表</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="bench"
+                  class="hotspot"
+                  aria-label="原子實驗台"
+                  hidden
+                >
+                  <b>3</b><span>實驗台</span>
+                </button>
+              </div>
+              <div class="camera-tools" aria-label="鏡頭控制">
+                <button type="button" data-camera="in" title="放大" aria-label="放大">
+                  <span data-icon="plus"></span>
+                </button>
+                <button type="button" data-camera="out" title="縮小" aria-label="縮小">
+                  <span data-icon="minus"></span>
+                </button>
+                <button
+                  type="button"
+                  class="reset-camera"
+                  data-camera="home"
+                  title="回到全景"
+                  aria-label="回到全景"
+                >
+                  <span data-icon="focus"></span><span>全景</span>
+                </button>
+              </div>
+              <div id="stage-message" class="stage-message" role="status">教室準備中…</div>
+            </div>
+            <footer class="scene-footer" id="gesture-hint">
+              <span data-icon="move"></span
+              ><span class="desktop-hint">拖曳旋轉 <i></i> 滾輪縮放</span
+              ><span class="touch-hint">單指旋轉 <i></i> 雙指縮放</span
+              ><span class="scene-footer-end">點擊標記探索教室</span>
+            </footer>
+            <section
+              class="activity"
+              id="classroom-activity"
+              aria-label="教室互動面板"
+              hidden
+            ></section>
+          </section>
+          <section class="stations" aria-labelledby="stations-title">
+            <h2 id="stations-title">教室探索</h2>
+            <div class="station-grid">
+              <button type="button" class="station" data-action="teacher">
+                <span class="station-icon teacher-icon" data-icon="person"></span
+                ><span><strong>老師導覽</strong><small>認識週期表的排列</small></span
+                ><span class="station-end" data-icon="chevron"></span>
+              </button>
+              <button type="button" class="station" data-action="board">
+                <span class="station-icon board-icon" data-icon="grid"></span
+                ><span><strong>元素展示牆</strong><small>查看教室的週期表</small></span
+                ><span class="station-end" data-icon="chevron"></span>
+              </button>
+              <button type="button" class="station" data-action="bench">
+                <span class="station-icon bench-icon" data-icon="flask"></span
+                ><span><strong>原子實驗台</strong><small>啟動儀器與原子模型</small></span
+                ><span class="station-end" data-icon="chevron"></span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <aside class="data-column" aria-label="元素資料">
+          <section class="periodic panel" id="periodic" aria-labelledby="periodic-title">
+            <header class="panel-header">
+              <div class="section-title">
+                <span class="section-icon" data-icon="grid"></span>
+                <h2 id="periodic-title">元素週期表</h2>
+              </div>
+              <span class="element-count" id="element-count">118 種元素</span>
+            </header>
+            <div class="periodic-body">
+              <label class="search-field"
+                ><span data-icon="search"></span
+                ><input
+                  id="element-search"
+                  type="search"
+                  placeholder="搜尋元素名稱、符號或原子序"
+                  aria-label="搜尋元素名稱、符號或原子序"
+                  autocomplete="off"
+                /><kbd>/</kbd></label
+              >
+              <div class="table-scroll" aria-label="週期表，可橫向捲動">
+                <div id="element-grid" class="element-grid" aria-label="週期表"></div>
+              </div>
+              <p id="search-empty" class="search-empty" hidden>找不到符合的元素。</p>
+              <div class="legend" id="legend" aria-label="按元素分類篩選"></div>
+              <p class="mobile-table-hint">可左右滑動週期表</p>
+            </div>
+          </section>
+          <section class="element-detail panel" aria-labelledby="detail-title">
+            <header class="panel-header">
+              <div class="section-title">
+                <span class="section-icon" data-icon="atom"></span>
+                <h2 id="detail-title">元素檔案</h2>
+              </div>
+              <span class="detail-index" id="detail-index">原子序 008</span>
+            </header>
+            <div id="detail-content" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+      <footer class="page-footer">
+        <span>元素教室 · 虛擬化學實驗室</span
+        ><a
+          href="https://www.ciaaw.org/abridged-atomic-weights.htm"
+          target="_blank"
+          rel="noopener noreferrer"
+          >原子量資料 · CIAAW</a
+        >
+      </footer>
+    </main>
+    <dialog id="help-dialog" class="dialog" aria-labelledby="help-title">
+      <form method="dialog" class="dialog-header">
+        <h2 id="help-title">操作說明</h2>
+        <button class="utility icon-only" aria-label="關閉說明">
+          <span data-icon="close"></span>
+        </button>
+      </form>
+      <dl class="help-list">
+        <div>
+          <dt>桌面</dt>
+          <dd>在場景拖曳旋轉，用滾輪或＋／－縮放。</dd>
+        </div>
+        <div>
+          <dt>手機</dt>
+          <dd>單指滑動旋轉，雙指捏合縮放。</dd>
+        </div>
+        <div>
+          <dt>鍵盤</dt>
+          <dd>聚焦場景後，用方向鍵旋轉、＋／－縮放，Home 回到全景。按 / 可搜尋元素。</dd>
+        </div>
+        <div>
+          <dt>教室探索</dt>
+          <dd>點擊場景標記或教室下方的按鈕。選擇元素後，牆上週期表和實驗台會同步更新。</dd>
+        </div>
+      </dl>
+    </dialog>
+    <dialog id="pwa-dialog" class="dialog" aria-labelledby="pwa-title">
+      <form method="dialog" class="dialog-header">
+        <h2 id="pwa-title">安裝元素教室</h2>
+        <button class="utility icon-only" aria-label="關閉安裝說明">
+          <span data-icon="close"></span>
+        </button>
+      </form>
+      <dl class="help-list">
+        <div>
+          <dt>支援安裝的桌面或 Android 瀏覽器</dt>
+          <dd>從網址列或瀏覽器選單選擇「安裝」或「加到主畫面」。</dd>
+        </div>
+        <div>
+          <dt>iPhone 與 iPad</dt>
+          <dd>在 Safari 點「分享」，再選「加入主畫面」。</dd>
+        </div>
+        <div>
+          <dt>離線使用</dt>
+          <dd>首次開啟時保持連線，等頁面顯示「可離線使用」。</dd>
+        </div>
+      </dl>
+    </dialog>
+    <noscript><p class="script-notice">請開啟 JavaScript 以使用互動教室。</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
